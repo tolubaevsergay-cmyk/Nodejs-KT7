@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="ProxyService"
+  targetNamespace="http://example.com/proxy"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://example.com/proxy"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <message name="getValutesRequest"/>
+  <message name="getValutesResponse">
+    <part name="result" type="xsd:string"/>
+  </message>
+  <message name="getValuteRequest">
+  <part name="valuteCode" type="xsd:string"/>
+  <part name="fromDate" type="xsd:string"/>
+  <part name="toDate" type="xsd:string"/>
+</message>
+<message name="getValuteResponse">
+  <part name="result" type="xsd:string"/>
+</message>
+
+  <portType name="ProxyPortType">
+    <operation name="getValutes">
+      <input message="tns:getValutesRequest"/>
+      <output message="tns:getValutesResponse"/>
+    </operation>
+    <operation name="getValute">
+  <input message="tns:getValuteRequest"/>
+  <output message="tns:getValuteResponse"/>
+</operation>
+  </portType>
+
+  <binding name="ProxyBinding" type="tns:ProxyPortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="getValutes">
+      <soap:operation soapAction="getValutes"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="getValute">
+  <soap:operation soapAction="getValute"/>
+  <input><soap:body use="literal"/></input>
+  <output><soap:body use="literal"/></output>
+</operation>
+  </binding>
+
+  <service name="ProxyService">
+    <port name="ProxyPort" binding="tns:ProxyBinding">
+      <soap:address location="http://localhost:8000/proxy"/>
+    </port>
+  </service>
+</definitions>
